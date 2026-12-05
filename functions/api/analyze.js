@@ -13,8 +13,7 @@ export async function onRequest(context) {
     const symbol = url.searchParams.get("symbol") || "XAU/USD";
 
     const tdRes = await fetch(
-      `https://api.twelvedata.com/price?symbol=${encodeURIComponent(symbol)}&apikey=${encodeURIComponent(apiKey)}`
-    );
+    `https://api.twelvedata.com/price?symbol=${encodeURIComponent(symbol)}&exchange=COMMODITY&apikey=${encodeURIComponent(apiKey)}`
     const data = await tdRes.json();
 
     if (!tdRes.ok || data.status === "error") {
